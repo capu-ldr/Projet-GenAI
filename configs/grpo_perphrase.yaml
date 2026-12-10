@@ -1,0 +1,13 @@
+# Our method: GRPO + per-phrase credit (4 alternative phrases at 2 branch points per rewrite).
+extends: grpo_b4.yaml
+
+train:
+  mode: perphrase
+  run_name: perphrase_qwen3-1.7b
+
+perphrase:
+  n_branch_points: 2
+  n_alternatives: 4
+  beta_phrase: 0.5
+  alt_max_new_tokens: 16
+  correlation_threshold: 0.9   # week-1 go/no-go (scripts/correlation_test.py)

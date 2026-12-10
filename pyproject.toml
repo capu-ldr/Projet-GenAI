@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "molqr"
+version = "0.1.0"
+description = "Per-phrase rewards for GRPO query rewriting in text-to-molecule retrieval"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "pyyaml>=6",
+  "rdkit>=2024.3",
+  "faiss-cpu>=1.8",
+]
+
+[project.optional-dependencies]
+train = [
+  "torch>=2.4",
+  "transformers>=4.56",
+  "trl==1.20.0",          # PerPhraseGRPOTrainer relies on GRPOTrainer internals: keep pinned
+  "peft>=0.17",
+  "datasets>=3.0",
+  "accelerate>=1.0",
+  "vllm>=0.10",
+]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: end-to-end trainer smoke test (needs the train extras)"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 120

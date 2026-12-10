@@ -1,0 +1,21 @@
+# Baseline B4: GRPO with ONE reward per rewrite (GRAPE-style), our log-rank + Tanimoto reward.
+extends: base.yaml
+
+train:
+  mode: sequence
+  run_name: b4_sequence_qwen3-1.7b
+  train_levels: [short, sentence]
+  num_generations: 8
+  per_device_train_batch_size: 8      # = 1 query x 8 rewrites per device step
+  gradient_accumulation_steps: 4
+  learning_rate: 1.0e-5
+  num_train_epochs: 1
+  max_steps: 1500
+  temperature: 1.0
+  beta_kl: 0.0
+  format_reward_weight: 0.1
+  use_vllm: true
+  vllm_mode: colocate
+  logging_steps: 10
+  save_steps: 250
+  eval_queries: 500

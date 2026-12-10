@@ -1,0 +1,13 @@
+# CPU debugging: lexical BM25 engine over the gold descriptions + heuristic queries.
+# Lets every script run end-to-end on a laptop or Kaggle CPU. Numbers are NOT reportable.
+extends: grpo_perphrase.yaml
+
+engine:
+  type: bm25_dev
+
+querygen:
+  backend: heuristic
+  n_train_queries: 2000
+
+policy:
+  model: Qwen/Qwen3-0.6B
